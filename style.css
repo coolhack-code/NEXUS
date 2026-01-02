@@ -1,0 +1,198 @@
+/* ================= ROOT ================= */
+:root {
+    --bg-main: #0b0e14;
+    --panel: #11151f;
+    --panel-soft: rgba(255,255,255,0.06);
+    --border: rgba(255,255,255,0.12);
+    --accent: #ff004f;
+    --accent-soft: rgba(255,0,79,0.35);
+    --text: #ffffff;
+    --text-muted: #9aa0aa;
+}
+
+/* ================= GLOBAL ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at top, #141824, #06070b);
+    min-height: 100vh;
+    color: var(--text);
+    overflow: hidden;
+}
+
+/* ================= BACKGROUND GLOW ================= */
+.bg-glow {
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    background: var(--accent);
+    filter: blur(250px);
+    opacity: 0.18;
+    top: -200px;
+    right: -200px;
+    z-index: 0;
+}
+
+/* ================= APP (FULL SCREEN) ================= */
+.app {
+    position: relative;
+    z-index: 1;
+    width: 100vw;
+    height: 100vh;
+    background: var(--bg-main);
+    display: flex;
+    flex-direction: column;
+}
+
+/* ================= HEADER ================= */
+.app-header {
+    height: 64px;
+    padding: 0 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(
+        to right,
+        rgba(255,255,255,0.06),
+        rgba(255,255,255,0.02)
+    );
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    font-size: 22px;
+}
+
+.logo-text {
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.status .dot {
+    width: 9px;
+    height: 9px;
+    background: #00ff9c;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #00ff9c;
+}
+
+/* ================= CHAT AREA ================= */
+.chat-area {
+    flex: 1;
+    padding: 40px 22%;
+    overflow-y: auto;
+    background: radial-gradient(circle at top, #121628, #070a14);
+}
+
+/* ================= MESSAGE BASE ================= */
+.message {
+    margin-bottom: 28px;
+    font-size: 16px;
+    line-height: 1.7;
+    animation: fadeUp 0.2s ease;
+}
+
+/* ================= BOT MESSAGE ================= */
+.message.bot {
+    display: flex;
+    align-items: flex-start;
+    color: #ffffff;
+}
+
+/* vertical accent line */
+.message.bot::before {
+    content: "";
+    width: 3px;
+    height: 100%;
+    background: #ff004f;
+    margin-right: 14px;
+    border-radius: 2px;
+}
+
+/* bot text (NO bubble) */
+.message.bot .bubble {
+    background: none;
+    padding: 0;
+    max-width: 720px;
+    color: #eaeaf0;
+}
+
+/* ================= USER MESSAGE ================= */
+.message.user {
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* user pill */
+.message.user .bubble {
+    background: linear-gradient(135deg, #1d2440, #151a30);
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 14px;
+    font-size: 15px;
+    max-width: 360px;
+}
+
+/* ================= REMOVE AVATAR ================= */
+.avatar {
+    display: none;
+}
+
+/* ================= INPUT AREA ================= */
+.input-area {
+    padding: 20px 22%;
+    display: flex;
+    gap: 12px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    background: #070a14;
+}
+
+#user-input {
+    flex: 1;
+    background: #0f1326;
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 14px 16px;
+    border-radius: 10px;
+    color: white;
+    font-size: 15px;
+    outline: none;
+}
+
+#send-btn {
+    padding: 0 20px;
+    border-radius: 10px;
+    border: none;
+    background: #ff004f;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 900px) {
+    .chat-area,
+    .input-area {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+}
+

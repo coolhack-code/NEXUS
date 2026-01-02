@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>NEXUS AI</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Background Glow -->
+    <div class="bg-glow"></div>
+
+    <!-- Main App -->
+    <div class="app">
+
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-icon">🤖</span>
+                <span class="logo-text">NEXUS AI</span>
+            </div>
+            <div class="status">
+                <span class="dot"></span>
+                <span>Online</span>
+            </div>
+        </header>
+
+        <!-- Chat Area -->
+        <main class="chat-area" id="chat-box">
+
+            <!-- Bot Message -->
+            <div class="message bot">
+                <div class="avatar">🤖</div>
+                <div class="bubble">
+                    <p>Hello! I’m <b>NEXUS AI</b>. How can I help you today?</p>
+                </div>
+            </div>
+
+            <!-- User Message -->
+            <div class="message user">
+                <div class="bubble">
+                    <p>Hi NEXUS!</p>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Typing Indicator -->
+        <div class="typing hidden" id="typing">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <!-- Input Area -->
+        <footer class="input-area">
+            <input 
+                type="text" 
+                id="user-input"
+                placeholder="Ask anything..."
+                autocomplete="off"
+            />
+            <button id="send-btn">
+                <span>➤</span>
+            </button>
+        </footer>
+
+    </div>
+    
+
+    <!-- JS -->
+    <script type="module" src="script.js"></script>
+</body>
+</html>
